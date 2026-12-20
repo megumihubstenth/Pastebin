@@ -1,8 +1,14 @@
 {
-  "rewrites": [
-    { "source": "/raw/:id", "destination": "/api/raw?id=:id" }
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "paste.js", "use": "@vercel/node" },
+    { "src": "raw.js", "use": "@vercel/node" }
   ],
-  "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+  "routes": [
+    { "src": "/(.*)", "headers": { "X-Robots-Tag": "noindex, nofollow" }, "continue": true },
+    { "src": "/api/paste", "dest": "/paste.js" },
+    { "src": "/raw/(?<id>[^/]+)", "dest": "/raw.js?id=$id" },
+    { "src": "/", "dest": "/index.html" }
   ]
 }
